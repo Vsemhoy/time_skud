@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { DatePicker, Input, InputNumber, Select } from 'antd';
+import { DatePicker, Input, InputNumber, Select, Tooltip } from 'antd';
 import { CaretDownFilled, CaretUpFilled, DownOutlined } from '@ant-design/icons';
 import './table-header-filter.css';
 
@@ -58,14 +58,16 @@ export default function TableHeaderFilter({
 
     return (
         <div className={`table-header-filter-cell ${raised ? 'is-raised' : ''} ${onSort ? 'has-sort' : ''} ${className}`}>
-            <div className="table-header-filter-main">
-                <span className="table-header-filter-label">{label}</span>
-                <div className="table-header-filter-control" onFocus={() => setFocused(true)} onBlur={event => {
-                    if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
-                }}>
-                    {control}
+            <Tooltip title={`Фильтр по колонке "${label}"`}>
+                <div className="table-header-filter-main">
+                    <span className="table-header-filter-label is-filterable">{label}</span>
+                    <div className="table-header-filter-control" onFocus={() => setFocused(true)} onBlur={event => {
+                        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+                    }}>
+                        {control}
+                    </div>
                 </div>
-            </div>
+            </Tooltip>
             {onSort && <button type="button" className="table-header-filter-sort" aria-label={`Сортировать: ${label}`}
                 onClick={() => onSort(sortOrder === 0 ? 1 : sortOrder === 1 ? 2 : 0)}>
                 <CaretUpFilled className={sortOrder === 2 ? 'is-selected' : ''} aria-hidden="true" />
