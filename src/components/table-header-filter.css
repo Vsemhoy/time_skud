@@ -36,6 +36,12 @@
     pointer-events: none;
     transition: top .16s ease, transform .16s ease, color .16s ease, font-size .16s ease;
 }
+.table-header-filter-label.is-filterable {
+    padding-block-end: 3px;
+    text-decoration: underline rgb(185 226 255 / 55%) 2px;
+    text-decoration-skip-ink: none;
+    text-underline-offset: 2px;
+}
 .table-header-filter-control {
     width: 100%;
     min-width: 0;

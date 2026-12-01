@@ -1001,7 +1001,7 @@ const ClaimManagerPage = (props) => {
                                                     </div>
                                                 </div>
                                                 <div>
-                                                    <div title="количество дней в заявке">
+                                                    <div title={isMainTheme ? undefined : 'количество дней в заявке'}>
                                                         {isMainTheme ? <TableHeaderFilter label="Дней" type="custom"
                                                             value={[columnFilters.filterDurationStart, columnFilters.filterDurationEnd]}
                                                             customControl={<div className="sk-claim-duration-filter">
