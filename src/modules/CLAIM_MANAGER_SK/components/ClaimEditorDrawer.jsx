@@ -3,7 +3,7 @@ import { CloseOutlined, PlusOutlined } from '@ant-design/icons';
 import { Alert, Button, Col, DatePicker, Drawer, Form, Input, Popover, Row, Select, Space, TimePicker, Typography } from 'antd';
 import TextArea from 'antd/es/input/TextArea';
 import dayjs from 'dayjs';
-import { formatMoscowDateTime, moscowDateTime } from "../../../components/Helpers/DateTimeHelpers";
+import { formatMoscowDateTime, MOSCOW_TIMEZONE, moscowDateTime } from "../../../components/Helpers/DateTimeHelpers";
 import UserStatusLucideIconsController from "../../CHARTS/components/UserStatusLucideIconsController";
 import { formatSecondsAsTime } from "./claimTimeHelpers";
 import TimeBankPanel from './TimeBankPanel';
@@ -168,6 +168,13 @@ const ClaimEditorDrawer = (props) => {
     }
     setOpen(false);
   };
+
+  useEffect(() => {
+    if (props.opened && editMode === 'create') {
+      const now = dayjs().tz(MOSCOW_TIMEZONE);
+      setFormDateRange([now.startOf('minute'), now.endOf('day')]);
+    }
+  }, [props.opened, editMode]);
 
   useEffect(() => {
     if (props.opened){
@@ -693,6 +700,15 @@ const ClaimEditorDrawer = (props) => {
     && !formDateRange[1].isBefore(formDateRange[0])
     && (!isFullWorkDay || canUseFullWorkDay)
   );
+  const isTimedClaim = isSingleDayTimeClaim
+    || (formType === 7 && !(isFullWorkDay && isMultiUserFullWorkDay))
+    || (Number(formType) === 24 && usesTimeBank);
+  const claimDateFormat = isTimedClaim ? 'YYYY-MM-DD HH:mm' : 'YYYY-MM-DD';
+  // The form sends the selected values as Moscow date and time without an offset.
+  const moscowNow = dayjs().tz(MOSCOW_TIMEZONE).format(claimDateFormat);
+  const hasPastClaimDate = editMode === 'create' && Number(formType) > 0
+    && formDateRange?.some((date) => date?.isValid() && date.format(claimDateFormat) < moscowNow);
+
   // Only employee, type and effective period trigger the availability request.
   const overlapKey = open && props.opened && editMode === 'create' && hasValidClaimPeriod
     ? JSON.stringify(buildSubmissionClaims().map(({ users, skud_current_state_id, start, end }) => ({ users, skud_current_state_id, start, end })))
@@ -1076,7 +1092,7 @@ const ClaimEditorDrawer = (props) => {
                     format="DD.MM.YYYY"
                     style={{ width: '100%' }}
                     value={formDateRange}
-                    onChange={(dates)=>{setFormDateRange([dates[0], dates[1].clone().endOf('day')])}}
+                    onChange={(dates) => setFormDateRange(dates ? [dates[0], dates[1].endOf('day')] : [null, null])}
                   />
                   {/*{editMode !== 'read' && (
                   <Button
@@ -1137,6 +1153,12 @@ const ClaimEditorDrawer = (props) => {
                 )}
               </div>}
             </>}
+
+            {hasPastClaimDate && (
+              <div className="sk-claimeditor-drawer-row">
+                <Alert type="warning" showIcon message="Вы указали истекшую дату" />
+              </div>
+            )}
 
             {editMode === 'read'
               && props.data?.executed_time_count !== null
