@@ -1,4 +1,4 @@
-import { Affix, Avatar, Badge, Button, Drawer, Dropdown, Menu, Select, Skeleton } from 'antd';
+import { Affix, Avatar, Badge, Button, Drawer, Dropdown, Menu, Skeleton } from 'antd';
 import React, { useCallback, useContext, useEffect, useState } from 'react';
 import {BFF_PORT, CSRF_TOKEN, HTTP_HOST, HTTP_ROOT, PRODMODE, ROUTE_PREFIX} from '../../../CONFIG/config';
 import {
@@ -12,7 +12,7 @@ import { Header } from 'antd/es/layout/layout';
 import { StateContext } from './../../ComStateProvider25/ComStateProvider25';
 import Chat from "corp-chat-library-antd-react-socket";
 import Notificator from "corp-notificator-library-antd-react-socket";
-import {getSavedSkudPageTheme, saveSkudPageTheme, SKUD_PAGE_THEMES} from '../../../Utils/skudPageTheme';
+import {getSavedSkudPageTheme, SKUD_PAGE_THEMES} from '../../../Utils/skudPageTheme';
 
 const isBrowserNotificationSupported = () => (
     typeof window !== 'undefined' && 'Notification' in window
@@ -91,7 +91,7 @@ const AppMenu23 = (props) => {
     const [notificatorLoading, setNotificatorLoading] = useState(true);
 
     const [countOfNotifications, setCountOfNotifications] = useState(0);
-    const [pageTheme, setPageTheme] = useState(getSavedSkudPageTheme);
+    const pageTheme = getSavedSkudPageTheme();
     const navigate = useNavigate();
     const location = useLocation();
     const selectedKey = location.pathname;
@@ -162,16 +162,6 @@ const AppMenu23 = (props) => {
       console.log(props.count_of_notifications);
     }, [props.count_of_notifications]);
 
-    const handlePageThemeChange = (nextPageTheme) => {
-        setPageTheme(nextPageTheme);
-        saveSkudPageTheme(nextPageTheme);
-        // Dedicated legacy routes otherwise keep rendering their fixed page after reload.
-        const pathname = window.location.pathname.replace(/\/newskud(?:-copy)?\/?$/, '/');
-        window.location.assign(pathname + window.location.search + window.location.hash);
-    };
-
-
-
     const getSelectedKeys = () => {
         const path = location.pathname;
         if (matchPath('/hr/usermanager/*', path)) {
@@ -197,29 +187,6 @@ const AppMenu23 = (props) => {
             icon: <ScheduleOutlined />,
             label: 'Расчетный лист',
             onClick: openNewSkudBillList,
-        },
-        {
-            key: 'page-theme',
-            label: (
-                <div
-                    onClick={(event) => event.stopPropagation()}
-                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', minWidth: '210px' }}
-                >
-                    <span>Тема страницы</span>
-                    <Select
-                        size="small"
-                        value={pageTheme}
-                        onChange={handlePageThemeChange}
-                        options={[
-                            { value: SKUD_PAGE_THEMES.CLASSIC, label: 'Классическая' },
-                            { value: SKUD_PAGE_THEMES.NEW, label: 'Новая' },
-                            { value: SKUD_PAGE_THEMES.MODERN, label: 'Модерн' },
-                            { value: SKUD_PAGE_THEMES.MAIN, label: 'Общая' },
-                        ]}
-                        style={{ width: '112px' }}
-                    />
-                </div>
-            ),
         },
         /*{
             key: 'hr/notify',
