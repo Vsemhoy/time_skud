@@ -18,7 +18,6 @@ import { StateContext } from "../../../components/ComStateProvider25/ComStatePro
 import {message, Popover, Select} from "antd";
 import {CSRF_TOKEN, HTTP_HOST, ROUTE_PREFIX} from "../../../CONFIG/config";
 import {PROD_AXIOS_INSTANCE} from "../../../API/API";
-import {getSavedSkudPageTheme, saveSkudPageTheme, SKUD_PAGE_THEMES} from "../../../Utils/skudPageTheme";
 
 
 
@@ -31,7 +30,7 @@ const UserListToolbar = (props) => {
     const [isAddUserOpen, setIsAddUserOpen] = useState(false);
     const [selectedSuperUserId, setSelectedSuperUserId] = useState(null);
     const [isAddingSuperUser, setIsAddingSuperUser] = useState(false);
-    const [pageTheme, setPageTheme] = useState(getSavedSkudPageTheme);
+
 
 
 
@@ -90,14 +89,6 @@ const UserListToolbar = (props) => {
         }
     }
 
-    const handlePageThemeChange = (nextPageTheme) => {
-        setPageTheme(nextPageTheme);
-        saveSkudPageTheme(nextPageTheme);
-        // Dedicated legacy routes otherwise keep rendering their fixed page after reload.
-        const pathname = window.location.pathname.replace(/\/newskud(?:-copy)?\/?$/, '/');
-        window.location.assign(pathname + window.location.search + window.location.hash);
-    };
-
     const userMenuItems = [
         ...(isSuperUser ? [
             {
@@ -111,29 +102,6 @@ const UserListToolbar = (props) => {
             icon: <ScheduleOutlined />,
             label: 'Расчетный лист',
             onClick: () => window.dispatchEvent(new CustomEvent('newskud:open-bill-list')),
-        },
-        {
-            key: 'page-theme',
-            label: (
-                <div
-                    onClick={(event) => event.stopPropagation()}
-                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', minWidth: '210px' }}
-                >
-                    <span>Тема страницы</span>
-                    <Select
-                        size="small"
-                        value={pageTheme}
-                        onChange={handlePageThemeChange}
-                        options={[
-                            { value: SKUD_PAGE_THEMES.CLASSIC, label: 'Классическая' },
-                            { value: SKUD_PAGE_THEMES.NEW, label: 'Новая' },
-                            { value: SKUD_PAGE_THEMES.MODERN, label: 'Модерн' },
-                            { value: SKUD_PAGE_THEMES.MAIN, label: 'Общая' },
-                        ]}
-                        style={{ width: '112px' }}
-                    />
-                </div>
-            ),
         },
         {
             key: 'logout',
