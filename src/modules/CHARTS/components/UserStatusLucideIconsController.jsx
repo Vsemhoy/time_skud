@@ -115,7 +115,7 @@ const UserStatusLucideIconsController = ({ IdState, IconName, size = 16, strokeW
         return null;
     }
 
-    return <IconComponent size={size} strokeWidth={strokeWidth} {...props} />;
+    return <IconComponent size={size} strokeWidth={strokeWidth} {...props} style={{ verticalAlign: 'middle', ...props.style }} />;
 };
 
 export default UserStatusLucideIconsController;

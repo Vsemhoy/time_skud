@@ -24,7 +24,7 @@ const StateIconsController = (props) => {
     };
     const icon = stateIcons[props.IdState] || null;
     return (
-        <div>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             {icon}
         </div>
     );
