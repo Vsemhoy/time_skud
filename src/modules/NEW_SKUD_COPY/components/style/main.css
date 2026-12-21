@@ -422,7 +422,7 @@
 .main-page .sk-userlist-skeleton-row:not(.super-mode) .sk-userlist-skeleton-employee,
 .newskud-copy-page.main-page .sk-usermonic-cardrow-ou-test:not(.super-mode) .sk-userlist-name-cell,
 .newskud-copy-page.main-page .sk-usermonic-headerrow:not(.super-mode) > .sk-userlist-employee-cell > div {
-    grid-template-columns: minmax(0, 1fr) 40px 110px;
+    grid-template-columns: minmax(0, 1fr) 40px 120px;
     gap: 8px;
     align-items: center;
 }
