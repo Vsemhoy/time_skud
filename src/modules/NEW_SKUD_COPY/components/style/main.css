@@ -317,10 +317,11 @@
 }
 
 .main-page.newskud-copy-page :is(.sk-usermonic-cardrow-ou-test, .sk-userlist-skeleton-row):not(.super-mode) {
-    --employee-columns: minmax(330px, 3fr) minmax(64px, 1fr);
+    --id-width: 42px;
+    --employee-columns: var(--employee-width, minmax(330px, 3fr)) minmax(64px, 1fr);
     --time-columns: repeat(3, minmax(52px, 1fr)) repeat(2, minmax(76px, 1fr));
     --list-columns: var(--employee-columns) var(--time-columns);
-    grid-template-columns: 42px var(--list-columns);
+    grid-template-columns: var(--id-width) var(--list-columns);
 }
 
 .main-page.newskud-copy-page :is(.sk-usermonic-cardrow-ou-test, .sk-userlist-skeleton-row).extended:not(.super-mode) {
@@ -328,6 +329,7 @@
 }
 
 .main-page.newskud-copy-page :is(.sk-usermonic-cardrow-ou-test, .sk-userlist-skeleton-row).without-id-column:not(.super-mode) {
+    --id-width: 0px;
     grid-template-columns: var(--list-columns);
 }
 
@@ -395,7 +397,24 @@
 }
 
 .newskud-copy-page.main-page.newskud-page--super :is(.sk-usermonic-cardrow-ou-test, .sk-userlist-skeleton-row).super-mode.without-id-column {
-    grid-template-columns: minmax(230px, 1.8fr) minmax(72px, .75fr) repeat(5, minmax(90px, 1fr)) minmax(130px, 1fr);
+    grid-template-columns: var(--employee-width, minmax(230px, 1.8fr)) minmax(72px, .75fr) repeat(5, minmax(90px, 1fr)) minmax(130px, 1fr);
+}
+
+@media (max-width: 1400px) {
+    /* Restore the row width at 1400px, keeping the current sidebar and gutter widths. */
+    .main-page.newskud-copy-page :is(.sk-usermonic-cardrow-ou-test, .sk-userlist-skeleton-row) {
+        --row-at-1400: calc(100% + 1400px - 100vw);
+        --column-shares: 9;
+        --employee-width: max(330px, (var(--row-at-1400) - var(--id-width)) * 3 / var(--column-shares));
+    }
+
+    .main-page.newskud-copy-page :is(.sk-usermonic-cardrow-ou-test, .sk-userlist-skeleton-row).extended {
+        --column-shares: 12;
+    }
+
+    .main-page.newskud-copy-page :is(.sk-usermonic-cardrow-ou-test, .sk-userlist-skeleton-row).super-mode {
+        --employee-width: max(230px, var(--row-at-1400) * 1.8 / 8.55);
+    }
 }
 
 .newskud-copy-page.main-page .sk-usermonic-cardrow-ou-test.super-mode > .sk-super-phone-column {
