@@ -11,6 +11,8 @@ export default function TableHeaderFilter({
     customControl,
     onChange,
     options = [],
+    optionRender,
+    popupMatchSelectWidth,
     placeholder,
     min,
     format = 'DD.MM.YYYY',
@@ -42,6 +44,7 @@ export default function TableHeaderFilter({
             break;
         case 'select':
             control = <Select {...sharedProps} value={value} options={options} allowClear={allowClear}
+                optionRender={optionRender} popupMatchSelectWidth={popupMatchSelectWidth}
                 placeholder={placeholder} suffixIcon={<DownOutlined />} open={open}
                 onDropdownVisibleChange={setOpen} onChange={onChange} />;
             break;

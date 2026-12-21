@@ -188,6 +188,7 @@ const ClaimManagerPage = (props) => {
             {
                 value: 0,
                 icon: <StateIconsController IdState={0} height="16px" />,
+                title: 'Все заявки',
                 label: (
                     <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
                         <span>Все заявки</span>
@@ -970,8 +971,17 @@ const ClaimManagerPage = (props) => {
                                                 <div>
                                                     <div>
                                                         {isMainTheme ? <TableHeaderFilter label="Тип" type="select" value={typeSelect || null}
+                                                            popupMatchSelectWidth={false}
+                                                            optionRender={({ data }) => (
+                                                                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                                                                    {data.icon}
+                                                                    <span>{data.title}</span>
+                                                                </div>
+                                                            )}
                                                             options={claimTypeOptions.map(option => ({
                                                                 value: option.value,
+                                                                icon: option.icon,
+                                                                title: option.title,
                                                                 label: <Tooltip title={option.title}>
                                                                     <span className="sk-claim-type-filter-icon" aria-label={option.title} role="img">{option.icon}</span>
                                                                 </Tooltip>,
