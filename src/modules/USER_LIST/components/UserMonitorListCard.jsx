@@ -872,14 +872,14 @@ const UserMonitorListCard = (props) => {
                                                     opacity: claim?.not_today ? 0.55 : 1,
                                                 }}
                                             >
-                                                <StateIconsController IdState={claim?.skud_current_state_id} height={'20px'}/>
+                                                <StateIconsController withoutWrapper IdState={claim?.skud_current_state_id} height={'20px'}/>
                                             </span>
                                         </Tooltip>
                                     ))}
                                 </div>
                             )}
                             {visibleClaims.length === 0 && content?.globalState && (
-                                <StateIconsController IdState={content?.globalState.value} height={'20px'}/>
+                                <StateIconsController withoutWrapper IdState={content?.globalState.value} height={'20px'}/>
                             )}
                         </div>
                     </div>

@@ -30,7 +30,7 @@ const StateLucideIconsController = ({ IdState, size = 16, strokeWidth = 2, ...pr
         return null;
     }
 
-    return <IconComponent size={size} strokeWidth={strokeWidth} {...props} />;
+    return <IconComponent size={size} strokeWidth={strokeWidth} {...props} style={{ verticalAlign: 'middle', ...props.style }} />;
 };
 
 export default StateLucideIconsController;

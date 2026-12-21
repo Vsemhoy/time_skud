@@ -23,8 +23,9 @@ const StateIconsController = (props) => {
         24: <StateRockingChairIcon height={iconSize}/>,
     };
     const icon = stateIcons[props.IdState] || null;
+    if (props.withoutWrapper) return icon;
     return (
-        <div>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             {icon}
         </div>
     );
