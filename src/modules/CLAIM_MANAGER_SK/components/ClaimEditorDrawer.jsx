@@ -144,6 +144,7 @@ const ClaimEditorDrawer = (props) => {
     props.allow_transfer ? 10 : null,
   ].some((value) => Number(value) === 10);
   const currentUserId = props.current_user?.id ?? MYID;
+  const detailsHidden = editMode !== 'create' && props.data?.details_hidden;
   const transferClaimUserId = userCard?.user_id ?? props.data?.user_id;
   const transferClaimBossId = userCard?.boss_id ?? props.data?.boss_id;
   const canTransferByUserRelation = Boolean(
@@ -676,7 +677,7 @@ const ClaimEditorDrawer = (props) => {
     result.skud_current_state_id = formType;
     result.state = 0;
     result.days_count = dateRange[1].diff(dateRange[0], 'day') + 1;
-    result.info = buildClaimInfo();
+    if (!detailsHidden) result.info = buildClaimInfo();
     result.uses_time_bank = Number(formType) === 24 && usesTimeBank;
 
     return result;
@@ -1181,12 +1182,11 @@ const ClaimEditorDrawer = (props) => {
           debitEnd={Number(formType) === 24 && usesTimeBank ? formDateRange?.[1]?.format('YYYY-MM-DD HH:mm:ss') : null}
           claimType={formType} readOnly={editMode !== 'read'} />}
 
+        {detailsHidden ? (
+          <Alert type="info" showIcon message="Подробности заявки доступны только сотруднику и его руководителям" />
+        ) : (
+          <>
         <div style={{display:'grid', gridTemplateColumns: '48% 48%', gridGap: '0px 4%'}}>
-
-
-
-
-
             {(formType === 7 || formType === 8) && (
             <div className={'sk-claimeditor-drawer-row '}>
               <span className={'sk-usp-filter-col-label sk-labed-um'}>Место назначения</span>
@@ -1400,8 +1400,10 @@ const ClaimEditorDrawer = (props) => {
             </div>
           )}
         </div>
+          </>
+        )}
           <br />
-          
+
           {editMode === 'create' && overlapKey && (
             <div style={{ marginBottom: 12 }}>
               {(!overlapIsCurrent || overlapCheck.status === 'checking') && <Alert type="info" showIcon message="Проверяем пересечения заявок…" />}

@@ -54,7 +54,15 @@ const ClaimManagerCard = (props) => {
 
     const [menuItems, setMenuItems] = useState(null);
     const [selected, setSelected] = useState(false);
-    const [jsonData, setJsonData] = useState({});
+    const jsonData = React.useMemo(() => {
+        const info = props.data?.info;
+        if (!info) return {};
+        try {
+            return typeof info === 'string' ? JSON.parse(info) ?? {} : info;
+        } catch {
+            return {};
+        }
+    }, [props.data?.info]);
 
     const handleDoubleClickOnRow = () => {
         if (props.on_click){
@@ -69,9 +77,6 @@ const ClaimManagerCard = (props) => {
     useEffect(() => {
         setItemId(props.data?.id);
         setUserCard(props.data);
-        if (props.data && props.data.info) {
-            setJsonData( JSON.parse(props.data.info));
-        }
     }, [props.data]);
 
       useEffect(() => {
@@ -288,7 +293,7 @@ const ClaimManagerCard = (props) => {
         );
     };
 
-    const claimInfoRows = [
+    const claimInfoRows = props.data?.details_hidden ? [] : [
         ['Комментарий', jsonData.comment],
         ['Причина', jsonData.reason],
         ['Место назначения', jsonData.target_point],
@@ -305,7 +310,7 @@ const ClaimManagerCard = (props) => {
                     <p>{value}</p>
                 </div>
             )) : (
-                <span>Нет дополнительной информации</span>
+                <span>{props.data?.details_hidden ? 'Подробности заявки скрыты' : 'Нет дополнительной информации'}</span>
             )}
         </div>
     );
